@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Deployment and operations guide
+    url: https://github.com/cpmacatangay/vetq/blob/main/DEPLOYMENT.md
+    about: Fresh install, service setup, backups, upgrades and the pre-handover checklist.
+  - name: Design system
+    url: https://github.com/cpmacatangay/vetq/blob/main/DESIGN.md
+    about: Tokens, components, spacing and unit rules for every screen.
