@@ -97,6 +97,10 @@ silently once unlocked.
 - **Public rate limits**: kiosk and public display endpoints are limited to 60 requests per
   minute per IP; staff logins are throttled after repeated failures.
 
+## Deployment
+
+See [`DEPLOYMENT.md`](DEPLOYMENT.md) for the clinic production install: running VetQ as a Windows/Linux service, LAN screens and kiosk/display launch flags, security checklist, backups/restore, upgrades and the pre-handover verification list.
+
 ## Tests
 
 ```bash
