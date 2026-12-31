@@ -103,11 +103,17 @@ test.describe('US3 public display', () => {
     server,
   }) => {
     await page.addInitScript(stubSpeech());
-    await page.route('**/api/public/board', async (route) => {
-      const response = await route.fetch();
-      const json = await response.json();
-      await route.fulfill({ json: { ...json, announcementsEnabled: false } });
-    });
+    await page.route('**/api/public/board', (route) =>
+      route.fulfill({
+        json: {
+          revision: 1,
+          announcementsEnabled: false,
+          called: [],
+          next: [],
+          updatedAt: '2026-12-31T00:00:00.000Z',
+        },
+      }),
+    );
     await page.goto(`${server.baseUrl}/display`);
     await expect(page.getByText('Audio muted')).toBeVisible();
   });
