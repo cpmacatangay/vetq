@@ -39,7 +39,7 @@ Create the remaining accounts through `/admin` → Users (use `receptionist` and
 
 ## 3. Configuration
 
-Set these as environment variables for the service (see `.env.example` for a template; `.env` is gitignored and never committed).
+Set these as environment variables in the service definition (recommended). `.env.example` is a reference template: `npm start` does **not** read a `.env` file automatically, so either define the variables in the service (NSSM/systemd as shown below), or start the server with `node --env-file=.env server/src/index.ts` if you keep a local gitignored `.env`.
 
 | Variable | Default | Production guidance |
 | --- | --- | --- |
