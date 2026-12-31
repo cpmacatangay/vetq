@@ -1,0 +1,25 @@
+node_modules/
+dist/
+coverage/
+data/
+*.log
+.env
+.env.*
+playwright-report/
+test-results/
+blob-report/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp
+*.swp
+
+# Local tooling, session notes and scratch artifacts
+.claude/
+.impeccable/
+.taste-skill/
+.playwright-mcp/
+.specify/
+.tmp-*
+HANDOFF.md

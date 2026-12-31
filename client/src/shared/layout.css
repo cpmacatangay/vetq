@@ -1,0 +1,23 @@
+/* Shared layout and touch-target guarantees (FR-026) */
+
+.kiosk-root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.kiosk-root > .screen {
+  flex: 1;
+}
+
+button,
+select,
+input {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+}
+
+input[type='checkbox'] {
+  width: var(--touch-min);
+  height: var(--touch-min);
+}

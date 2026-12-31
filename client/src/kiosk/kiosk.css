@@ -1,0 +1,642 @@
+.kiosk-root {
+  padding: var(--space-1);
+  gap: var(--space-1);
+  background: var(--color-cabinet);
+  min-height: 100%;
+}
+
+.kiosk-root .sheet-base {
+  margin-top: 0;
+  border-radius: var(--radius);
+  padding: 0 var(--space-3);
+}
+
+.kiosk-root > .screen {
+  flex: 1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: clamp(var(--space-2), 3.2vw, var(--space-3));
+  color: var(--color-text);
+  box-shadow: var(--shadow-lift);
+  --color-focus: var(--color-focus-on-light);
+}
+
+.kiosk-reconnect {
+  position: fixed;
+  top: var(--space-2);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+.kiosk-home {
+  display: grid;
+  grid-template-columns: minmax(0, 58%) minmax(0, 1fr);
+  gap: clamp(var(--space-2), 4vw, var(--space-3));
+  align-items: center;
+  align-content: center;
+  text-align: left;
+}
+
+.kiosk-home-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.kiosk-home .brand-lockup {
+  font-size: var(--font-size-title);
+}
+
+.kiosk-home .brand-lockup .brand-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.kiosk-home h1 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  margin: 0;
+}
+
+.kiosk-home-copy {
+  margin: 0;
+  max-width: 90%;
+  color: var(--color-text-muted);
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  line-height: 1.45;
+}
+
+.kiosk-home-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-1);
+}
+
+.kiosk-home-primary {
+  min-height: 6rem;
+  padding: var(--space-2) var(--space-3);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  border-radius: var(--radius-card);
+}
+
+.kiosk-home-actions .touch-button--secondary {
+  min-height: 4.5rem;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 600;
+  justify-content: flex-start;
+  padding: var(--space-2) var(--space-3);
+  gap: var(--space-2);
+  border-radius: var(--radius-card);
+}
+
+.kiosk-home-actions .kiosk-icon,
+.kiosk-actions .kiosk-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.kiosk-home-aside {
+  background: var(--color-cabinet);
+  color: var(--color-text-on-dark);
+  border: 1px solid var(--color-cabinet-soft);
+  border-radius: var(--radius-card);
+  padding: clamp(var(--space-3), 2.6vw, var(--space-3));
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.kiosk-home-aside h2 {
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-on-dark);
+}
+
+.kiosk-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.kiosk-steps li {
+  position: relative;
+  margin-top: var(--space-2);
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-row);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.kiosk-step-tab {
+  position: absolute;
+  top: calc(var(--tab-height) * -1);
+  left: var(--space-2);
+  height: var(--tab-height);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-tab) var(--radius-tab) 0 0;
+  font: 700 0.625rem var(--font-mono);
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  color: var(--color-tab-ink);
+}
+
+.kiosk-step-tab--blue {
+  background: var(--color-tab-blue);
+}
+
+.kiosk-step-tab--red {
+  background: var(--color-tab-red);
+}
+
+.kiosk-step-tab--ochre {
+  background: var(--color-tab-ochre);
+  color: var(--color-tab-ochre-ink);
+}
+
+.kiosk-steps strong {
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+}
+
+.kiosk-steps li > span:last-child {
+  color: var(--color-text-muted);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.45;
+}
+
+.kiosk-root > .screen.kiosk-flow {
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: left;
+}
+
+.kiosk-flow > * {
+  max-width: 94%;
+}
+
+.kiosk-flow h1 {
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin: 0;
+}
+
+.screen--center.kiosk-flow {
+  text-align: center;
+}
+
+.kiosk-reasons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 100%;
+}
+
+.kiosk-reason {
+  min-height: 5.75rem;
+  font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+  font-weight: 600;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-card);
+  justify-content: flex-start;
+  padding: var(--space-2) var(--space-3);
+  gap: var(--space-2);
+}
+
+.kiosk-reason:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+  border-color: var(--color-text-muted);
+}
+
+.kiosk-reason:active:not(:disabled) {
+  background: var(--color-active);
+}
+
+.kiosk-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.kiosk-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1 1 40%;
+}
+
+.kiosk-field label {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.kiosk-field--active label {
+  color: var(--color-text);
+}
+
+.kiosk-field--active .kiosk-input {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 0.0625rem var(--color-accent);
+}
+
+.kiosk-flow .kiosk-input {
+  font-size: var(--font-size-kiosk-md);
+  min-height: 3.5rem;
+  padding: var(--space-2);
+}
+
+.kiosk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.kiosk-actions .touch-button {
+  padding: var(--space-2) var(--space-3);
+}
+
+.kiosk-appointment-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.kiosk-appointment-form label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  margin-top: var(--space-1);
+}
+
+.kiosk-or {
+  margin: var(--space-1) 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kiosk-error {
+  color: var(--color-stamp-red);
+  font-weight: 600;
+  font-size: var(--font-size-base);
+}
+
+.kiosk-issued {
+  gap: var(--space-2);
+}
+
+.kiosk-issued-card {
+  position: relative;
+  margin-top: var(--tab-height);
+  width: 100%;
+  max-width: 46%;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: clamp(var(--space-2), 5vw, var(--space-3)) clamp(var(--space-2), 4vw, var(--space-3))
+    var(--space-3);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.kiosk-issued h1 {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  margin: 0;
+}
+
+.kiosk-pet {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.kiosk-issued-status {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: var(--space-2) 0 0;
+  text-align: left;
+}
+
+.kiosk-issued-status p {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-rule-soft);
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+}
+
+.kiosk-issued-status p:last-child {
+  border-bottom: 0;
+}
+
+.kiosk-issued-done {
+  min-height: 5.5rem;
+  min-width: 50%;
+  padding: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-kiosk-lg);
+  font-weight: 700;
+  border-radius: var(--radius-card);
+}
+
+.kiosk-tab {
+  position: absolute;
+  top: calc(var(--tab-height) * -1);
+  left: var(--space-2);
+  height: var(--tab-height);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-tab) var(--radius-tab) 0 0;
+  color: var(--color-tab-ink);
+  font: 700 0.6875rem var(--font-mono);
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+}
+
+.kiosk-tab--blue {
+  background: var(--color-tab-blue);
+}
+
+.kiosk-tab--ochre {
+  background: var(--color-tab-ochre);
+  color: var(--color-tab-ochre-ink);
+}
+
+.kiosk-tab--red {
+  background: var(--color-tab-red);
+}
+
+.kiosk-stamp {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-3);
+  font-size: var(--font-size-dense);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-2);
+  border: 2.5px solid currentColor;
+  border-radius: var(--radius-stamp);
+  transform: rotate(-3deg);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.kiosk-stamp::before {
+  content: attr(data-label);
+}
+
+.kiosk-issued-card .kiosk-stamp {
+  position: static;
+  align-self: flex-end;
+}
+
+.kiosk-stamp--called {
+  color: var(--color-stamp-red);
+  transform: rotate(-4deg);
+}
+
+.kiosk-stamp--in_service {
+  color: var(--color-accent);
+  transform: rotate(1.5deg);
+}
+
+.kiosk-stamp--on_hold {
+  color: var(--color-warning);
+}
+
+.kiosk-stamp--completed {
+  color: var(--color-positive);
+}
+
+.kiosk-stamp--skipped,
+.kiosk-stamp--no_show,
+.kiosk-stamp--cancelled {
+  color: var(--color-text-muted);
+}
+
+.kiosk-position,
+.kiosk-call {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  margin: 0;
+}
+
+.kiosk-position .kiosk-icon,
+.kiosk-call .kiosk-icon,
+.kiosk-issued p .kiosk-icon,
+.kiosk-result p .kiosk-icon {
+  vertical-align: middle;
+}
+
+.kiosk-keypad-display {
+  font-family: var(--font-mono); /* taste-skill-ignore: ticket code display */
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 6rem;
+  padding: var(--space-2);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+
+.osk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-2) 0;
+  width: 100%;
+}
+
+.osk-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  justify-content: center;
+}
+
+.osk-key {
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: var(--font-size-section);
+}
+
+.osk-key .kiosk-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.osk-key:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+  border-color: var(--color-text-muted);
+}
+
+.osk-key:active:not(:disabled) {
+  background: var(--color-active);
+}
+
+.osk-key.touch-button--secondary {
+  background: var(--color-surface-raised);
+  border-color: var(--color-control);
+}
+
+.ticket-keypad {
+  max-width: 100%;
+}
+
+.kiosk-result {
+  position: relative;
+  margin-top: var(--tab-height);
+  max-width: 56%;
+  width: 100%;
+  text-align: left;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-card);
+}
+
+.kiosk-result h3 {
+  font-size: 1.375rem;
+  margin: 0 0 var(--space-1);
+}
+
+.kiosk-result p {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-section);
+}
+
+.kiosk-icon {
+  flex: none;
+}
+
+@media (orientation: landscape) {
+  .kiosk-home {
+    grid-template-columns: minmax(0, 58%) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .kiosk-flow > * {
+    max-width: 58%;
+  }
+
+  .kiosk-result {
+    max-width: 30%;
+  }
+
+  .kiosk-home-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kiosk-fields {
+    flex-direction: row;
+  }
+}
+
+@media (orientation: portrait) {
+  .kiosk-home {
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .kiosk-home-actions {
+    width: 100%;
+  }
+
+  .kiosk-issued-card {
+    max-width: 92%;
+  }
+
+  .kiosk-reasons {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .kiosk-fields {
+    flex-direction: column;
+  }
+
+  .kiosk-field {
+    flex: 0 0 auto;
+  }
+
+  .osk-key {
+    min-width: 4rem;
+    min-height: 4rem;
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (max-width: 43.75rem) {
+  .kiosk-result,
+  .kiosk-issued-card {
+    max-width: 100%;
+  }
+}
