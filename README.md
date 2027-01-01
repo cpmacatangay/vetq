@@ -1,5 +1,7 @@
 # VetQ — Vet Clinic Queue Management System
 
+[![CI](https://github.com/cpmacatangay/vetq/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cpmacatangay/vetq/actions/workflows/ci.yml)
+
 Self-hosted queue system for a veterinary clinic. One Node.js process serves the REST API,
 a Server-Sent Events stream, and a React single-page app with four screens:
 
