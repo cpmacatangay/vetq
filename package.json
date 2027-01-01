@@ -18,7 +18,7 @@
     "test:e2e": "playwright test -c e2e/playwright.config.ts",
     "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace client",
     "validate:message": "node scripts/validate-message.mjs",
-    "hooks:install": "git config core.hooksPath .githooks"
+    "hooks:install": "node scripts/install-hooks.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1"

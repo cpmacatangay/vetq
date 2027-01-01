@@ -15,7 +15,7 @@ if (!raw) {
   console.error('Usage: node scripts/validate-message.mjs "<commit subject or PR title>"');
   process.exit(2);
 }
-if (raw.length > 100) fail('subject must be 100 characters or fewer');
+if (raw.length > 90) fail('subject must be 90 characters or fewer (GitHub appends " (#N)" on squash merge)');
 if (!pattern.test(raw)) {
   fail(
     'must start with a type (feat, fix, docs, test, refactor, style, perf, build, ci, chore, revert), optional (scope), then ": " and a summary without a trailing period',

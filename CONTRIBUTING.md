@@ -11,8 +11,8 @@ Commits and pull-request titles follow [Conventional Commits](https://www.conven
 ```
 
 - **type** — one of `feat`, `fix`, `docs`, `test`, `refactor`, `style`, `perf`, `build`, `ci`, `chore`, `revert`.
-- **scope** (optional) — the area touched: `client`, `server`, `db`, `queue`, `kiosk`, `display`, `staff`, `admin`, `e2e`, `ci`, `docs`, `deps`, `conventions`.
-- **summary** — imperative, sentence case, no trailing period, one line; keep the whole subject line at or under 100 characters.
+- **scope** (optional) — the area touched: `client`, `server`, `db`, `queue`, `kiosk`, `display`, `staff`, `admin`, `e2e`, `ci`, `docs`, `deps`, `conventions`; other short lowercase scopes (letters, digits, hyphens) are allowed when none of these fits.
+- **summary** — imperative, sentence case, no trailing period, one line; keep the whole subject line at or under 90 characters (GitHub appends ` (#N)` to the squash subject, which stays within 100).
 
 Body (recommended for anything non-trivial), wrapped at 72 characters:
 
@@ -47,13 +47,13 @@ node scripts/validate-message.mjs "docs(conventions): standardize commit, issue 
 npm run validate:message -- "fix(client): keep loading buttons at their original width"
 ```
 
-CI runs the same validator on every pull-request title. To validate local commits before they reach CI, enable the repository hook once per clone:
+CI runs the same validator in a dedicated `Validate PR title` job whenever a pull-request title is opened, synchronized, reopened or edited (both `Validate PR title` and `Build, unit tests and E2E` are required checks on `main`). To validate local commits before they reach CI, enable the repository hook once per clone:
 
 ```bash
-npm run hooks:install        # git config core.hooksPath .githooks
+npm run hooks:install        # sets core.hooksPath to .githooks
 ```
 
-`.githooks/commit-msg` rejects any commit whose subject line does not match the format above.
+`.githooks/commit-msg` rejects any commit whose subject line does not match the format above. `hooks:install` will not overwrite a `core.hooksPath` that is already set to another directory; it explains how to add the hook manually instead.
 
 ## 2. Pull requests
 
@@ -63,7 +63,7 @@ npm run hooks:install        # git config core.hooksPath .githooks
 - **Verification:** run `npm run build`, `npm test` and `npm run test:e2e` before requesting review (CI runs the same on Linux).
 - **Restart after rebuild:** static assets are cached when the server starts, so note that the server was restarted after `npm run build` (required for client changes).
 - **Related issues:** use `Closes #N` for issues the PR resolves and `Refs #N` for follow-ups.
-- **Branch protection:** `main` requires a pull request, a green `Build, unit tests and E2E` check on the head commit against the latest `main`, linear history, resolved conversations, and no force pushes or deletions. Squash-merge only; the source branch is deleted on merge.
+- **Branch protection:** `main` requires a pull request, green `Validate PR title` and `Build, unit tests and E2E` checks on the head commit against the latest `main`, linear history, resolved conversations, and no force pushes or deletions. Squash-merge only; the source branch is deleted on merge.
 
 ## 3. Issues
 
