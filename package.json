@@ -16,7 +16,9 @@
     "display": "node scripts/display.mjs",
     "test": "npm run test --workspace server && npm run test --workspace client",
     "test:e2e": "playwright test -c e2e/playwright.config.ts",
-    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace client"
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace client",
+    "validate:message": "node scripts/validate-message.mjs",
+    "hooks:install": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1"

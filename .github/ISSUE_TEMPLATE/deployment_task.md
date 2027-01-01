@@ -27,6 +27,10 @@ assignees: ""
 - [ ] Backup file appears under `<DATA_DIR>/backups/`
 - [ ] Restore drill tested on a copy of the database
 
+## Acceptance
+
+<!-- What must be true for this issue to close. -->
+
 ## Evidence
 
 <!-- Backup paths, verification notes, anything the clinic signed off on. Do not include credentials. -->

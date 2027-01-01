@@ -1,3 +1,9 @@
+<!--
+PR title must follow Conventional Commits: <type>(<scope>): <summary>
+e.g. "docs(ci): add clinic deployment runbook, CI and GitHub templates"
+Keep every heading below; write N/A where a section does not apply. Standard: CONTRIBUTING.md
+-->
+
 ## Summary
 
 <!-- What changes, why, and which users/screens are affected. -->
@@ -20,6 +26,7 @@
 - [ ] Public display `/display` (1920×1080 + 1080×1920)
 - [ ] Staff console `/staff` (1440, 820, 390, signed in + out)
 - [ ] Admin `/admin` (1440, signed in + out + non-admin denied)
+- [ ] N/A — no UI changes
 
 ## How it was verified
 
@@ -28,10 +35,18 @@
 - [ ] `npm run test:e2e`
 - [ ] Manual walkthrough on a fresh production build (`npm start`)
 - [ ] Screenshots attached (before/after for UI changes)
+- [ ] N/A — state what was checked instead
+
+## Restart after rebuild
+
+<!-- Static assets are cached when the server starts; restart `npm start` after `npm run build`. -->
+
+- [ ] Server restarted after the last `npm run build` (required for client changes)
+- [ ] N/A — no client build output changed
 
 ## Deployment notes
 
-<!-- Env vars, migrations, backup/restore impact, restart required? Static assets are cached at server startup, so restart after rebuilding. -->
+<!-- Env vars, migrations, backup/restore impact, restart required? -->
 
 ## Risk and rollback
 
@@ -40,3 +55,5 @@
 ## Related issues
 
 Closes #
+
+Refs #
