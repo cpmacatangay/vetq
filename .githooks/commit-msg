@@ -1,0 +1,8 @@
+#!/bin/sh
+# Repository commit-message hook. Enable once per clone with: npm run hooks:install
+subject=$(head -n 1 "$1" | sed 's/[[:space:]]*$//')
+root=$(git rev-parse --show-toplevel)
+if ! node "$root/scripts/validate-message.mjs" "$subject"; then
+  echo "Commit rejected: use the message standard in CONTRIBUTING.md." >&2
+  exit 1
+fi
